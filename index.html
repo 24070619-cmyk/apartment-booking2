@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Builder | Premium Apartments</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Arial, sans-serif;
+  color: #24343c;
+  background: #fff;
+}
+header {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px #0001;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: bold;
+  color: #ad8952;
+}
+nav a {
+  margin-left: 22px;
+  text-decoration: none;
+  color: #24343c;
+  font-size: 13px;
+  font-weight: bold;
+}
+nav a:hover { color: #ad8952; }
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg,#10232bd9,#10232b30),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800')
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+.hero-content {
+  max-width: 650px;
+  animation: slideUp 1s ease;
+}
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px,6vw,70px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+.gold { color: #d0ac72; }
+.hero p {
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #ad8952;
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+.btn:hover {
+  background: #80633c;
+  transform: translateY(-4px);
+}
+section { padding: 75px 7%; }
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-title h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+.subtitle {
+  color: #ad8952;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.about img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+}
+.about p {
+  line-height: 1.9;
+  color: #66747a;
+  margin: 20px 0;
+}
+.projects { background: #f6f5f1; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+.project-card {
+  background: white;
+  overflow: hidden;
+  transition: .4s;
+  box-shadow: 0 5px 20px #0000000a;
+}
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px #0002;
+}
+.project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: .5s;
+}
+.project-card:hover img { transform: scale(1.05); }
+.project-info { padding: 22px; }
+.project-info h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin: 12px 0;
+}
+.project-info p {
+  color: #687780;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+.feature {
+  text-align: center;
+  padding: 30px 15px;
+  background: #f5f3ef;
+  transition: .3s;
+}
+.feature:hover {
+  background: #172b38;
+  color: white;
+  transform: translateY(-5px);
+}
+.feature .symbol {
+  font-size: 35px;
+  color: #ad8952;
+  margin-bottom: 15px;
+}
+.gallery {
+  background: #172b38;
+  color: white;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: .4s;
+}
+.gallery img:hover {
+  transform: scale(1.04);
+  filter: brightness(.8);
+}
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+.contact p {
+  margin: 20px 0;
+  line-height: 1.8;
+  color: #687780;
+}
+form {
+  background: #f5f3ef;
+  padding: 30px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 18px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+label {
+  font-size: 12px;
+  font-weight: bold;
+}
+footer {
+  background: #10232b;
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+footer p { color: #aab6bc; margin-top: 15px; }
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes slideUp {
+  from {opacity:0; transform:translateY(35px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@media(max-width:850px) {
+  nav { display:none; }
+  .about,.contact { grid-template-columns:1fr; }
+  .project-grid { grid-template-columns:1fr 1fr; }
+  .features { grid-template-columns:1fr 1fr; }
+  .gallery-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:520px) {
+  .project-grid { grid-template-columns:1fr; }
+  .hero { min-height:480px; }
+  section { padding:55px 5%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">◆ YOUR BUILDER</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <a href="#contact" class="btn">ENQUIRE NOW</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="gold">WELCOME TO EXCEPTIONAL LIVING</div>
+    <h1>A Better Life.<br><span class="gold">A Beautiful Home.</span></h1>
+    <p>Discover beautifully designed apartments where
+    modern architecture meets comfortable living.
+    Find your dream home with us.</p>
+    <a href="#projects" class="btn">EXPLORE PROJECTS →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000" alt="Luxury interior">
+  <div>
+    <div class="subtitle">ABOUT OUR COMPANY</div>
+    <h2>Building Homes.<br>Creating Happiness.</h2>
+    <p>We believe a home is more than four walls.
+    It is a place for families to grow and dreams
+    to become reality.</p>
+    <p>Our focus is on quality construction,
+    elegant architecture and comfortable
+    residential spaces.</p>
+    <a href="#contact" class="btn">CONTACT US</a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-title reveal">
+    <div class="subtitle">OUR DEVELOPMENTS</div>
+    <h2>Featured Properties</h2>
+    <p>Explore our residential projects.</p>
+  </div>
+
+  <div class="project-grid">
+
+    <div class="project-card reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Residential property">
+      <div class="project-info">
+        <h3>Project One</h3>
+        <p>Location: Your City</p>
+        <p>1 BHK | 2 BHK | 3 BHK</p>
+        <b class="gold">Price on request</b><br><br>
+        <a href="#contact" class="btn">ENQUIRE NOW</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Luxury apartment">
+      <div class="project-info">
+        <h3>Project Two</h3>
+        <p>Location: Your City</p>
+        <p>2 BHK | 3 BHK</p>
+        <b class="gold">Price on request</b><br><br>
+        <a href="#contact" class="btn">ENQUIRE NOW</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800" alt="Apartment interior">
+      <div class="project-info">
+        <h3>Project Three</h3>
+        <p>Location: Your City</p>
+        <p>Luxury Apartments</p>
+        <b class="gold">Price on request</b><br><br>
+        <a href="#contact" class="btn">ENQUIRE NOW</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-title reveal">
+    <div class="subtitle">OUR PROMISE</div>
+    <h2>Experience Better Living</h2>
+  </div>
+  <div class="features">
+    <div class="feature reveal">
+      <div class="symbol">⌂</div>
+      <h3>Modern Homes</h3>
+      <p>Thoughtful spaces</p>
+    </div>
+    <div class="feature reveal">
+      <div class="symbol">♧</div>
+      <h3>Green Spaces</h3>
+      <p>Peaceful surroundings</p>
+    </div>
+    <div class="feature reveal">
+      <div class="symbol">◇</div>
+      <h3>Quality Living</h3>
+      <p>Comfort and style</p>
+    </div>
+    <div class="feature reveal">
+      <div class="symbol">⌖</div>
+      <h3>Great Location</h3>
+      <p>Everyday convenience</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-title reveal">
+    <div class="subtitle">OUR GALLERY</div>
+    <h2>Explore Our Properties</h2>
+  </div>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600" alt="Home">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600" alt="Living room">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Architecture">
+    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Interior">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact">
+    <div class="reveal">
+      <div class="subtitle">GET IN TOUCH</div>
+      <h2>Find Your Dream Home.</h2>
+      <p>Interested in our apartments?
+      Contact our team to arrange a site visit.</p>
+      <p>📍 Location: Your City, Maharashtra</p>
+      <p>📞 Phone: Your Contact Number</p>
+      <p>✉ Email: your@email.com</p>
+    </div>
+
+    <form id="enquiryForm" class="reveal">
+      <h2>Enquire Now</h2>
+      <label>Name</label>
+      <input id="name" type="text" required placeholder="Your name">
+
+      <label>Mobile Number</label>
+      <input id="phone" type="tel" required placeholder="Your mobile number">
+
+      <label>Apartment Type</label>
+      <select id="type">
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>Luxury Apartment</option>
+      </select>
+
+      <label>Message</label>
+      <textarea id="message" rows="4" placeholder="Your requirements"></textarea>
+
+      <button type="submit" class="btn">SUBMIT ENQUIRY →</button>
+      <p id="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <h2 class="gold">◆ YOUR BUILDER</h2>
+  <p>Building Spaces. Creating Futures.</p>
+  <p>© 2026 Your Builder. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// Demo enquiry form
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const type = document.getElementById("type").value;
+  const message = document.getElementById("message").value;
+
+  const whatsappNumber = "91XXXXXXXXXX";
+
+  const text = `Hello, I am ${name}.
+Mobile: ${phone}
+Interested in: ${type}
+Message: ${message}`;
+
+  if(whatsappNumber === "91XXXXXXXXXX") {
+    document.getElementById("status").innerText =
+      "Please configure your WhatsApp business number.";
+    return;
+  }
+
+  window.open(
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
